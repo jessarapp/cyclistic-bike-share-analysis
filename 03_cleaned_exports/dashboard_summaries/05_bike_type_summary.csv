@@ -1,0 +1,5 @@
+rideable_type,member_casual,total_rides,mean_duration_min,median_duration_min
+electric_bike,casual,1663040,14.5,10.02
+classic_bike,casual,528336,28.5,15.54
+electric_bike,member,2810630,11.32,8.46
+classic_bike,member,1219938,13.74,9.14

@@ -1,0 +1,15 @@
+# Ignore massive raw and full cleaned CSV files
+01_raw_data/*
+03_cleaned_exports/*.csv
+
+# Keep small summary CSVs for reproducibility
+!03_cleaned_exports/dashboard_summaries/*.csv
+
+# Ignore Python cache, environment secrets, and OS junk
+__pycache__/
+*.pyc
+.env
+.DS_Store
+Thumbs.db
+
+~$*
