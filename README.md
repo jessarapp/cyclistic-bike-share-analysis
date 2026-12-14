@@ -2,6 +2,13 @@
 
 **Tools Used:** Python (Pandas), MySQL, Power BI  
 **Dataset Scope:** 12 Months (December 2025 – November 2026) | **6,221,953 Clean Rides**
+---
+## Key Findings
+
+- **Members drive volume, casual riders drive duration.** Members account for 64.78% of rides (~4.03M), but casual riders' trips are 48.3% longer (17.87 vs. 12.05 min).
+- **Two different usage patterns.** Members ride mid-week with commuter peaks at 8 AM and 5 PM. Casual riders peak on weekends and between 12 PM and 6 PM, concentrated around lakefront trails, parks, and museums.
+- **Strong seasonality.** Ridership climbs from March, peaks June to August, and falls after October. Members keep a steadier winter baseline.
+- **Recommendation:** Market to casual riders around weekend and leisure use, not commuting. See [Phase 6](#phase-6-act) for the three proposed campaigns.
 
 - **Members drive volume, casual riders drive duration.** Members account for 64.78% of rides (~4.03M), but casual riders' trips are 48.3% longer (17.87 vs. 12.05 min).
 - **Two different usage patterns.** Members ride mid-week with commuter peaks at 8 AM and 5 PM. Casual riders peak on weekends and between 12 PM and 6 PM, concentrated around lakefront trails, parks, and museums.
@@ -26,12 +33,14 @@ cyclistic-bike-share-analysis/
 │   └── dashboard_summaries/      # Aggregated summary CSVs powering Power BI
 ├── 04_visualization/             # Power BI dashboard export (PNG) [+ .pbix if included]
 ├── 05_python_scripts/
-│   ├── process_cyclistic_data.py # Automated ingestion, cleaning & feature engineering
-│   └── 01_analyze_cyclistic_data.py # Exploratory analysis & summary CSV export
-├── .gitignore                    # Excludes raw/full cleaned CSVs >100 MB
-└── README.md                     # End-to-end Phase 1–6 case study documentation
+│   ├── process_cyclistic_data.py        # Ingestion, cleaning & feature engineering
+│   └── 01_analyze_cyclistic_data.py     # Exploratory analysis & summary CSV export
+├── 06_documentation/             # [describe what's in this folder]
+├── .gitignore                    # Excludes raw and full cleaned CSVs (>100 MB)
+└── README.md
 ```
 
+> Raw monthly CSVs (`01_raw_data/`) are not included because of file size. Download them from the Cyclistic’s historical trip data (https://divvy-tripdata.s3.amazonaws.com/index.html) and place them in `01_raw_data/` to reproduce the analysis.(Note: The datasets have a different name because Cyclistic is a fictional company. For the purposes of this case study, the datasets are appropriate and will enable you to answer the business questions. The data has been made available by Motivate International Inc. under this license.)
 ---
 
 ## Phase 1: Ask
@@ -117,6 +126,13 @@ An interactive one-page **Power BI Executive Dashboard** (*Bike-Share Success*) 
 #### 3. Introduce In-App "Ride-Savings Calculators" Highlighting 45-Minute Perks
 * **Rationale:** Casual riders spend **48.3% more time per trip** (17.87 min vs. 12.05 min) and face per-minute overage friction on single-ride passes.
 * **Action:** Display a personalized *"You would have saved $X this month as a Member"* prompt inside the Cyclistic app for casual riders logging 3+ rides in a rolling 30-day window, emphasizing **unlimited 45-minute rides** with zero overage fees.
+
+## Limitations
+
+- The public dataset contains **no rider identifiers, demographics, billing ZIP codes, or pricing data**, so casual riders cannot be tracked across trips or classified as local residents vs. tourists. The ZIP-code targeting in Recommendation 2 would require Cyclistic's internal customer data.
+- Recommendations 1-3 (the $20 upgrade credit, the 3rd-weekend-ride trigger, and the savings calculator) are **proposals to test**, not conclusions from this data. The A/B pilot below is how they would be validated.
+- Anomaly filtering (rides under 60 seconds or over 24 hours) removed 164,329 trips. Some of these may be legitimate short or long rides, so the average durations are slightly conditional on that choice.
+- Results cover a single 12-month period (Dec 2025 - Nov 2026), so year-over-year trends can't be assessed.
 
 ### Next Steps & Measurement Plan
 * **A/B Pilot (May 1 – June 30):** Test in-app upgrade prompts and $20 weekend-milestone credits across the top 15 lakefront stations against a control group of similar stations.
