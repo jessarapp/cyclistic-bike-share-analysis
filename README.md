@@ -32,8 +32,7 @@ cyclistic-bike-share-analysis/
 │   ├── process_cyclistic_data.py        # Ingestion, cleaning & feature engineering
 │   └── 01_analyze_cyclistic_data.py     # Exploratory analysis & summary CSV export
 ├── 03_sql_queries/               # MySQL schema definitions & analytical queries
-├── 04_cleaned_exports/
-│   └── dashboard_summaries/      # Aggregated summary CSVs powering Power BI
+├── 04_cleaned_exports/dashboard_summaries/      # Aggregated summary CSVs powering Power BI
 ├── 05_visualization/             # Power BI dashboard export (PNG) [+ .pbix if included]
 ├── 06_documentation/             # [describe what's in this folder]
 ├── .gitignore                    # Excludes raw and full cleaned CSVs (>100 MB)
