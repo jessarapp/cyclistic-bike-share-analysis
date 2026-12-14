@@ -18,7 +18,7 @@
 
 ## Executive Summary & Dashboard Preview
 
-![Cyclistic Bike-Share Power BI Dashboard](04_visualization/01_Cyclistic_Visualization.png)
+![Cyclistic Bike-Share Power BI Dashboard](05_visualization/01_Cyclistic_Visualization.png)
 
 > *Interactive one-page Power BI executive dashboard comparing annual members and casual riders across volume, trip duration, weekly and hourly trends, seasonality, and Chicago station locations.*
 
@@ -28,13 +28,13 @@
 
 ```
 cyclistic-bike-share-analysis/
-├── 02_sql_queries/               # MySQL schema definitions & analytical queries
-├── 03_cleaned_exports/
-│   └── dashboard_summaries/      # Aggregated summary CSVs powering Power BI
-├── 04_visualization/             # Power BI dashboard export (PNG) [+ .pbix if included]
-├── 05_python_scripts/
+├── 02_python_scripts/
 │   ├── process_cyclistic_data.py        # Ingestion, cleaning & feature engineering
 │   └── 01_analyze_cyclistic_data.py     # Exploratory analysis & summary CSV export
+├── 03_sql_queries/               # MySQL schema definitions & analytical queries
+├── 04_cleaned_exports/
+│   └── dashboard_summaries/      # Aggregated summary CSVs powering Power BI
+├── 05_visualization/             # Power BI dashboard export (PNG) [+ .pbix if included]
 ├── 06_documentation/             # [describe what's in this folder]
 ├── .gitignore                    # Excludes raw and full cleaned CSVs (>100 MB)
 └── README.md
