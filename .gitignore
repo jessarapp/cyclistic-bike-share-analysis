@@ -13,3 +13,5 @@ __pycache__/
 Thumbs.db
 
 ~$*
+04_cleaned_exports/*.csv
+!04_cleaned_exports/dashboard_summaries/*.csv
